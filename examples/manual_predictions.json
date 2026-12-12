@@ -1,0 +1,10 @@
+{
+  "source": "handwritten_examples_not_model_output",
+  "description": "q02故意遗漏退款，q03故意关联后不去重，q04故意引用不存在的字段。其余题故意缺失，用于检查评测程序，不代表模型效果。",
+  "predictions": {
+    "q01": "SELECT o.country, SUM(i.quantity*i.unit_price_cents-i.refund_cents) FROM orders o JOIN order_items i USING(order_id) WHERE o.status='paid' AND o.order_date >= '2026-11-01' AND o.order_date < '2026-12-01' GROUP BY o.country ORDER BY o.country DESC",
+    "q02": "SELECT SUM(i.quantity*i.unit_price_cents) FROM orders o JOIN order_items i USING(order_id) WHERE o.status='paid' AND o.order_date >= '2026-11-01' AND o.order_date < '2026-12-01'",
+    "q03": "SELECT COUNT(*) FROM orders o JOIN order_items i USING(order_id) WHERE o.status='paid' AND o.order_date >= '2026-11-01' AND o.order_date < '2026-12-01'",
+    "q04": "SELECT missing_column FROM orders"
+  }
+}

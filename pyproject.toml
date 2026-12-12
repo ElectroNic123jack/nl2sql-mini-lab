@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nl2sql-mini-lab"
+version = "0.1.0"
+description = "A small, inspectable NL2SQL learning lab with offline evaluation and optional DeepSeek generation."
+requires-python = ">=3.11"
+dependencies = [
+  "SQLAlchemy==2.1.10",
+  "pandas==3.1.2",
+  "sqlglot==30.38.0",
+]
+
+[project.optional-dependencies]
+model = ["langchain-deepseek==1.2.1", "python-dotenv==1.2.4"]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+nl2sql-lab = "nl2sql_lab.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["nl2sql_lab*"]
+
+[tool.setuptools.package-data]
+nl2sql_lab = ["data/*.sql", "data/*.json", "data/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
